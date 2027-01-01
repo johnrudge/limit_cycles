@@ -1,7 +1,7 @@
 # Three limit cycles in a planar system with homogeneous components, in Lean
 
-This repository proves, in Lean 4 with Mathlib, the results of the paper *Three limit cycles in a
-planar system with homogeneous components of degrees one and three*. It answers **Problem 3(i)** of
+This repository proves, in Lean 4 with Mathlib, the results of the paper [*Three limit cycles in a
+planar system with homogeneous components of degrees one and three*](https://hexagonmath.org/2701.00729). It answers **Problem 3(i)** of
 A. Gasull, *Some open problems in low dimensional dynamical systems* (arXiv:2012.02524), a question
 first asked by Cima, Gasull and Mañosas in 1997:
 
@@ -37,7 +37,8 @@ contains no other periodic orbit. The proofs use only the axioms `propext`, `Cla
 
 ## Paper
 
-The LaTeX source is in `paper/`. Its Appendix A describes the formalisation and lists the places where
+The paper is available at [hexagon:2701.00729](https://hexagonmath.org/2701.00729), and its LaTeX source is
+in `paper/`. Its Appendix A describes the formalisation and lists the places where
 the formal proof differs. In docstrings, "paper" is this paper.
 
 ## Trust base
