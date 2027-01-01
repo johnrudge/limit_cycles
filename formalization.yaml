@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Three limit cycles in a planar system with homogeneous components of degrees one and three"
+  description: >-
+    A Lean 4 / Mathlib proof that three is the maximal number of limit cycles of the planar systems
+    x' = ax + by, y' = cx^3 + dx^2 y + exy^2 + fy^3 with real coefficients. This answers Problem 3(i)
+    of A. Gasull's list of open problems in low-dimensional dynamical systems, whether two is the
+    maximum, in the negative, and also Problem 2 of that list for the degrees (1,3). The upper bound
+    holds for all real coefficients, and if there are three limit cycles they are hyperbolic. Its
+    proof uses no numerical computation: the two arcs of an orbit are solutions of one cubic (Abel)
+    equation, and the zeros of the return function are counted with Rolle's theorem and a comparison
+    of Schwarzian derivatives. That three limit cycles occur is proved for an explicit system, with
+    rational certificates checked by the kernel, and again by a perturbation argument near a centre.
+  authors:
+    - name: "John F. Rudge"
+      orcid: "https://orcid.org/0000-0002-9399-7166"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "John F. Rudge"
+      orcid: "https://orcid.org/0000-0002-9399-7166"
+
+classification:
+  arxiv: ["math.DS", "math.CA"]
+  msc2020: ["34C07", "34C05", "34C25", "37C27", "68V20"]
+
+sources:
+  - title: "Three limit cycles in a planar system with homogeneous components of degrees one and three"
+    authors:
+      - "John F. Rudge"
+    id: "https://github.com/johnrudge/limit_cycles/tree/main/paper"
+    type: "original-proof"
+    location: "Theorems 1.1, 1.2, 1.3 and 5.1, Corollary 1.4, and the numbered results of Sections 2 to 4 (some in part, see Appendix A)"
+    relationship: "other"
+    note: >-
+      The result is original to this project, and the paper is by the author of this repository. The LaTeX source is in paper/. Its Appendix A describes the
+      formalisation. Gasull3/Paper.lean indexes the formal results by its numbering.
+    author_endorsement: "participated"
+  - title: "Some open problems in low dimensional dynamical systems"
+    authors:
+      - "Armengol Gasull"
+    id: "arXiv:2012.02524"
+    type: "article"
+    location: "Problem 3(i), and Problem 2 for the degrees (1,3)"
+    relationship: "background"
+    note: >-
+      The source asks whether two is the maximal number of limit cycles. This repository proves that
+      the maximum is three.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Limit cycles for vector fields with homogeneous components"
+    authors:
+      - "Anna Cima"
+      - "Armengol Gasull"
+      - "Francesc Mañosas"
+    id: "Appl. Math. (Warsaw) 24 (1997) 281-287"
+    type: "article"
+    location: "Section 3 (final remarks)"
+    relationship: "background"
+    note: "The question was first posed here, as whether N(3,1) = 2."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The theorem of Challenge.lean is proved without additional hypotheses. The theorems
+    and the corollary of the paper have formal counterparts, indexed in Gasull3/Paper.lean. So do the
+    intermediate results, but some of them only in part or in a different form, for the cases that occur in
+    the proof (Lemmas 2.5, 2.6, 2.8, 4.1, 4.5, 4.6 and Proposition 4.2); Appendix A of the paper lists the differences. Not formalized are the explanations in
+    words in the remarks, and the numerical figures. The proof development contains no sorry and uses
+    only the standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LimitCycles.maximum_is_three"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Role: main contributor. Under human direction, Claude Code agents drove most of the work on the
+        mathematics, the paper and the Lean code.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "API-only agents; Lean builds on a 32-core Linux workstation"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: ["chat-gpt-astra-6-3"]
+      framework: "Codex"
+      tool_setup: >-
+        Role: consultant and reviewer
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+    - method: "other"
+      models: ["gemini-4-neon"]
+      tool_setup: >-
+        Role: consultant and reviewer
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+  spend_usd: "not tracked"
+  notes: >-
+    The mathematics, the paper and the Lean code were generated by AI with fairly limited input from the
+    author, and the formal proofs were checked by Lean.
+
+fidelity:
+  divergences: >-
+    Limit cycles are sets, the images of nonconstant periodic solutions defined for all times, and they are
+    counted with Set.encard, so the bound includes that the number is finite. Isolated means that some
+    open set containing the orbit contains no other periodic orbit. The maximum is stated with
+    IsGreatest for the set of all numbers of limit cycles in the family. The explicit example, and the
+    hyperbolicity of the limit cycles if there are three, are not part of Challenge.lean; they are proved in the
+    library (thm_1_2_exactly and thm_1_1_hyperbolic in Gasull3/Paper.lean).
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The author's own check; there has been no independent review. The author has read the
+    formal statement in Challenge.lean against Gasull's formulation.
+    The proof development was not reviewed line by line; it is checked by the Lean kernel,
+    with axioms limited to propext, Classical.choice and Quot.sound.
+
+alignment:
+  namespace: "LimitCycles"
+  statements:
+    - source: "paper, Theorems 1.1 and 1.2; Gasull, Problem 3(i)"
+      lean: "LimitCycles.maximum_is_three"
+      module: "Solution"
+      status: "proved"
+      note: "The negative answer to Problem 3(i), with the exact maximum. Contains the upper bound for all real coefficients and the existence of a system with three limit cycles. Proved as Gasull3.Upper.maximum_is_three."
+
+acknowledgements: >-
+  Mathlib; the Lean FRO and the Palomar registry tooling.
